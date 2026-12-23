@@ -17,3 +17,7 @@ Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `seccione
 
 - Todos los elementos ocupan el ancho de `main`.
 - Las tablas se ordenan al pulsar sus encabezados.
+
+## Fuentes
+
+- Ciudades: distancias de centro a centro por la ruta más rápida, según [OSRM con datos de OpenStreetMap](https://project-osrm.org/), consultadas el 23 de diciembre de 2026. Población a 31 de diciembre de 2025, de la oficina estadística alemana, [recogida por Localpedia](https://localpedia.de/statistik/deutsche-grossstaedte).

@@ -17,8 +17,7 @@
     { "nombre": "Augsburgo", "aleman": "Augsburg", "lat": 48.3689, "lon": 10.8978, "km_zaragoza": 1623, "km_friburgo": 353, "poblacion": 301786, "rotulo": "top" },
     { "nombre": "Múnich", "aleman": "München", "lat": 48.1372, "lon": 11.5755, "km_zaragoza": 1645, "km_friburgo": 350, "poblacion": 1505036, "rotulo": "bottom" },
     { "nombre": "Núremberg", "aleman": "Nürnberg", "lat": 49.4521, "lon": 11.0767, "km_zaragoza": 1720, "km_friburgo": 384, "poblacion": 531159, "rotulo": "bottom" }
-   ],
-   "nota": "Distancias de centro a centro por la ruta más rápida, según [OSRM con datos de OpenStreetMap](https://project-osrm.org/), consultadas el 23 de diciembre de 2026. Población a 31 de diciembre de 2025, de la oficina estadística alemana, [recogida por Localpedia](https://localpedia.de/statistik/deutsche-grossstaedte)."
+   ]
   }
  ]
 }

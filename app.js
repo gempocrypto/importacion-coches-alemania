@@ -13,18 +13,6 @@ function el(etiqueta, atributos = {}, ...hijos) {
   return nodo;
 }
 
-// Convierte [texto](https://…) en enlaces.
-function conEnlaces(texto) {
-  const trozos = document.createDocumentFragment();
-  let posicion = 0;
-  for (const m of texto.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
-    trozos.append(texto.slice(posicion, m.index), el("a", { href: m[2] }, m[1]));
-    posicion = m.index + m[0].length;
-  }
-  trozos.append(texto.slice(posicion));
-  return trozos;
-}
-
 const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 
 // Tabla que se ordena al pulsar un encabezado; si se vuelve a pulsar, se invierte el orden.
@@ -113,7 +101,6 @@ function seccionCiudades(seccion) {
     nodos: [
       tabla(seccion.nombre, columnas, seccion.ciudades, 1),
       caja,
-      el("p", { class: "nota" }, conEnlaces(seccion.nota)),
     ],
     iniciar,
   };
