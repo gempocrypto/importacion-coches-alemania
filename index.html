@@ -8,12 +8,28 @@
 <meta name="theme-color" content="#0a4a94">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a4a94'/%3E%3Cpath d='M8 16h14M16 9l7 7-7 7' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="leaflet/leaflet.css">
-<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main id="contenido" class="ancho" tabindex="-1"><p class="aviso">Cargando…</p></main>
 <noscript><p class="ancho aviso">Esta página necesita JavaScript para mostrar los datos.</p></noscript>
 <script src="leaflet/leaflet.js"></script>
-<script src="app.js"></script>
+<script>
+// GitHub Pages deja guardar los archivos 10 minutos. Aquí se comprueba en cada visita si hay
+// una versión nueva, para no mezclar un programa antiguo con un datos.json nuevo.
+(async () => {
+  const cargar = (etiqueta, atributos) => new Promise((listo, fallo) => {
+    const nodo = Object.assign(document.createElement(etiqueta), atributos, { onload: listo, onerror: fallo });
+    document.head.append(nodo);
+  });
+  try {
+    await Promise.all(["estilo.css", "app.js"].map((archivo) => fetch(archivo, { cache: "no-cache" }).then((r) => r.arrayBuffer())));
+    await cargar("link", { rel: "stylesheet", href: "estilo.css" });
+    await cargar("script", { src: "app.js" });
+  } catch (error) {
+    console.error(error);
+    document.getElementById("contenido").textContent = "No se ha podido cargar la página. Comprueba la conexión y recárgala.";
+  }
+})();
+</script>
 </body>
 </html>
