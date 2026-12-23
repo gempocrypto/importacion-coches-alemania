@@ -15,7 +15,8 @@ Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `seccione
 
 ## Reglas de la web
 
-- Todos los elementos ocupan el ancho de `main`.
+- En escritorio, `main` ocupa el 98 % del ancho de la pantalla.
+- Todos los elementos ocupan el ancho de `main`. En la sección de ciudades, en escritorio, la tabla y el mapa van en la misma línea, al 50 % cada uno.
 - Las tablas se ordenan al pulsar sus encabezados.
 
 ## Fuentes

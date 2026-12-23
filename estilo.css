@@ -67,6 +67,15 @@ th .secundario { font-weight: 400; white-space: normal; }
 .leaflet-popup-content { font: 400 1rem/1.5 "Barlow", system-ui, sans-serif; }
 .leaflet-control-attribution { font: 400 .8rem/1.4 "Barlow", system-ui, sans-serif; }
 
+/* Escritorio: main al 98 % de la pantalla, con la tabla y el mapa a medias en la misma línea */
+@media (min-width: 60rem) {
+  main.ancho { width: 98%; max-width: none; padding-inline: 0; }
+  .ciudades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+  .ciudades > h2 { grid-column: 1 / -1; }
+  .ciudades .tabla, .ciudades .mapa { margin: 0; }
+  .ciudades .mapa { height: auto; min-height: 34rem; }
+}
+
 @media print {
   .tabla { overflow: visible; }
 }

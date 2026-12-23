@@ -127,7 +127,7 @@ async function cargar() {
     const secciones = datos.secciones.map((s) => {
       const { nodos, iniciar } = TIPOS[s.tipo](s);
       if (iniciar) alMostrar.push(iniciar);
-      return el("section", { id: s.id, "aria-label": s.nombre }, s.titulo ? el("h2", {}, s.titulo) : null, ...nodos);
+      return el("section", { id: s.id, class: s.tipo, "aria-label": s.nombre }, s.titulo ? el("h2", {}, s.titulo) : null, ...nodos);
     });
     document.title = datos.titulo;
     principal.replaceChildren(...secciones);
