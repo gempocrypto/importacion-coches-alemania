@@ -4,8 +4,8 @@
   {
    "id": "ciudades",
    "tipo": "ciudades",
-   "titulo": "Ciudades alemanas cerca de Friburgo de Brisgovia",
-   "entrada": "Ciudades de más de 200.000 habitantes a menos de 400 km por carretera de Friburgo de Brisgovia, incluida la propia Friburgo.",
+   "nombre": "Ciudades alemanas cerca de Friburgo de Brisgovia",
+   "titulo": "",
    "ciudades": [
     { "nombre": "Friburgo de Brisgovia", "aleman": "Freiburg im Breisgau", "lat": 47.9959, "lon": 7.8494, "km_zaragoza": 1349, "km_friburgo": 0, "poblacion": 238299, "rotulo": "right" },
     { "nombre": "Karlsruhe", "aleman": "Karlsruhe", "lat": 49.0092, "lon": 8.4037, "km_zaragoza": 1472, "km_friburgo": 137, "poblacion": 309247, "rotulo": "left" },

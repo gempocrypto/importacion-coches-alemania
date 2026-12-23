@@ -1,6 +1,6 @@
 "use strict";
 
-// Todo el contenido sale de datos.json. Cada elemento de "secciones" es una sección con su título h2.
+// Todo el contenido sale de datos.json. Cada elemento de "secciones" es una sección; su título h2 sale si "titulo" no está vacío.
 
 const principal = document.getElementById("contenido");
 
@@ -27,12 +27,33 @@ function conEnlaces(texto) {
 
 const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 
-function tabla(etiqueta, columnas, filas) {
-  const clase = (i) => (columnas[i].numero ? "n" : null);
+// Tabla que se ordena al pulsar un encabezado; si se vuelve a pulsar, se invierte el orden.
+// Cada columna: titulo, numero, valor(dato) para ordenar y celda(dato) para mostrar.
+function tabla(etiqueta, columnas, datos, inicial) {
+  let orden = { columna: inicial, sentido: 1 };
+  const clase = (c) => (c.numero ? "n" : null);
+  const cuerpo = el("tbody");
+  const cabeceras = columnas.map((c, i) => {
+    const boton = el("button", { type: "button" }, c.titulo);
+    boton.addEventListener("click", () => {
+      orden = { columna: i, sentido: orden.columna === i ? -orden.sentido : 1 };
+      pintar();
+    });
+    return el("th", { scope: "col", class: clase(c) }, boton);
+  });
+  const pintar = () => {
+    const { valor, numero } = columnas[orden.columna];
+    const comparar = (a, b) => (numero ? valor(a) - valor(b) : valor(a).localeCompare(valor(b), "es"));
+    cuerpo.replaceChildren(...[...datos].sort((a, b) => orden.sentido * comparar(a, b)).map((dato) =>
+      el("tr", {}, ...columnas.map((c) => el("td", { class: clase(c) }, c.celda(dato))))));
+    cabeceras.forEach((th, i) => {
+      if (i === orden.columna) th.setAttribute("aria-sort", orden.sentido === 1 ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
+    });
+  };
+  pintar();
   return el("div", { class: "tabla", tabindex: "0", role: "region", "aria-label": etiqueta },
-    el("table", {},
-      el("thead", {}, el("tr", {}, ...columnas.map((c, i) => el("th", { scope: "col", class: clase(i) }, c.titulo)))),
-      el("tbody", {}, ...filas.map((fila) => el("tr", {}, ...fila.map((celda, i) => el("td", { class: clase(i) }, celda)))))));
+    el("table", {}, el("thead", {}, el("tr", {}, ...cabeceras)), cuerpo));
 }
 
 // --- Sección de ciudades: tabla y mapa ------------------------------------
@@ -79,15 +100,18 @@ function mapa(ciudades) {
 
 function seccionCiudades(seccion) {
   const { caja, iniciar } = mapa(seccion.ciudades);
-  const filas = seccion.ciudades.map((c) => [
-    el("span", {}, enlaceMaps(c, c.nombre), c.aleman !== c.nombre ? el("span", { class: "secundario", lang: "de" }, c.aleman) : null),
-    `${miles(c.km_zaragoza)} km`,
-    miles(c.poblacion),
-  ]);
+  const columnas = [
+    {
+      titulo: "Ciudad",
+      valor: (c) => c.nombre,
+      celda: (c) => el("span", {}, enlaceMaps(c, c.nombre), c.aleman !== c.nombre ? el("span", { class: "secundario", lang: "de" }, c.aleman) : null),
+    },
+    { titulo: "Distancia desde Zaragoza", numero: true, valor: (c) => c.km_zaragoza, celda: (c) => `${miles(c.km_zaragoza)} km` },
+    { titulo: "Población", numero: true, valor: (c) => c.poblacion, celda: (c) => miles(c.poblacion) },
+  ];
   return {
     nodos: [
-      el("p", {}, conEnlaces(seccion.entrada)),
-      tabla(seccion.titulo, [{ titulo: "Ciudad" }, { titulo: "Distancia desde Zaragoza", numero: true }, { titulo: "Población", numero: true }], filas),
+      tabla(seccion.nombre, columnas, seccion.ciudades, 1),
       caja,
       el("p", { class: "nota" }, conEnlaces(seccion.nota)),
     ],
@@ -108,13 +132,10 @@ async function cargar() {
     const secciones = datos.secciones.map((s) => {
       const { nodos, iniciar } = TIPOS[s.tipo](s);
       if (iniciar) alMostrar.push(iniciar);
-      return el("section", { id: s.id }, el("h2", {}, s.titulo), ...nodos);
+      return el("section", { id: s.id, "aria-label": s.nombre }, s.titulo ? el("h2", {}, s.titulo) : null, ...nodos);
     });
     document.title = datos.titulo;
-    principal.replaceChildren(el("h1", {}, datos.titulo), ...secciones);
-    if (datos.secciones.length > 1) {
-      document.getElementById("menu").append(...datos.secciones.map((s) => el("a", { href: `#${s.id}` }, s.menu || s.titulo)));
-    }
+    principal.replaceChildren(...secciones);
     alMostrar.forEach((iniciar) => iniciar());
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (error) {

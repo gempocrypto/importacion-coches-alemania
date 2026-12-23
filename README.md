@@ -2,7 +2,7 @@
 
 Web: https://gempocrypto.github.io/importacion-coches-alemania/
 
-Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `secciones` es una sección con su propio título, y `tipo` indica cómo se dibuja:
+Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `secciones` es una sección independiente. `titulo` es su encabezado h2 y no sale si está vacío; `nombre` solo lo leen los lectores de pantalla; `tipo` indica cómo se dibuja:
 
 - `ciudades`: tabla y mapa a partir de la misma lista `ciudades`. `rotulo` dice a qué lado de la chincheta va el nombre (`right`, `left`, `top` o `bottom`).
 
@@ -12,3 +12,8 @@ Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `seccione
 | `index.html`, `estilo.css`, `app.js` | La web |
 | `leaflet/` | Biblioteca del mapa, con su licencia. El fondo es de OpenStreetMap |
 | `fuentes/` | Tipografía Barlow, con su licencia |
+
+## Reglas de la web
+
+- Todos los elementos ocupan el ancho de `main`.
+- Las tablas se ordenan al pulsar sus encabezados.
