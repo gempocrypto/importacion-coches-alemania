@@ -55,6 +55,7 @@ th.n { white-space: normal; }
 td:first-child, th:first-child { min-width: 0; }
 tbody tr:hover { background: var(--tenue); }
 .secundario { display: block; color: var(--suave); font-size: .92rem; white-space: nowrap; }
+th .secundario { font-weight: 400; white-space: normal; }
 
 /* Mapa */
 .mapa { height: clamp(24rem, 45vw, 34rem); margin: 0 0 1rem; border: 1px solid var(--linea); border-radius: 10px; font: inherit; isolation: isolate; }

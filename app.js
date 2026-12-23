@@ -16,7 +16,7 @@ function el(etiqueta, atributos = {}, ...hijos) {
 const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 
 // Tabla que se ordena al pulsar un encabezado; si se vuelve a pulsar, se invierte el orden.
-// Cada columna: titulo, numero, valor(dato) para ordenar y celda(dato) para mostrar.
+// Cada columna: titulo, detalle (opcional), numero, valor(dato) para ordenar y celda(dato) para mostrar.
 function tabla(etiqueta, columnas, datos, inicial) {
   let orden = { columna: inicial, sentido: 1 };
   const clase = (c) => (c.numero ? "n" : null);
@@ -27,7 +27,7 @@ function tabla(etiqueta, columnas, datos, inicial) {
       orden = { columna: i, sentido: orden.columna === i ? -orden.sentido : 1 };
       pintar();
     });
-    return el("th", { scope: "col", class: clase(c) }, boton);
+    return el("th", { scope: "col", class: clase(c) }, boton, c.detalle ? el("span", { class: "secundario" }, c.detalle) : null);
   });
   const pintar = () => {
     const { valor, numero } = columnas[orden.columna];
@@ -88,13 +88,21 @@ function mapa(ciudades) {
 
 function seccionCiudades(seccion) {
   const { caja, iniciar } = mapa(seccion.ciudades);
+  const kmFriburgo = seccion.ciudades.find((c) => c.km_friburgo === 0).km_zaragoza;
+  const diferencia = (c) => (c.km_friburgo === 0 ? null : el("span", { class: "secundario" }, `+${miles(c.km_zaragoza - kmFriburgo)} km`));
   const columnas = [
     {
       titulo: "Ciudad",
       valor: (c) => c.nombre,
       celda: (c) => el("span", {}, enlaceMaps(c, c.nombre), c.aleman !== c.nombre ? el("span", { class: "secundario", lang: "de" }, c.aleman) : null),
     },
-    { titulo: "Distancia desde Zaragoza", numero: true, valor: (c) => c.km_zaragoza, celda: (c) => `${miles(c.km_zaragoza)} km` },
+    {
+      titulo: "Distancia desde Zaragoza",
+      detalle: "y diferencia con Friburgo",
+      numero: true,
+      valor: (c) => c.km_zaragoza,
+      celda: (c) => el("span", {}, `${miles(c.km_zaragoza)} km`, diferencia(c)),
+    },
     { titulo: "Población", numero: true, valor: (c) => c.poblacion, celda: (c) => miles(c.poblacion) },
   ];
   return {
