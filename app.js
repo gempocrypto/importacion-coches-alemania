@@ -45,7 +45,7 @@ function enlaceMaps(ciudad, texto) {
 function mapa(ciudades) {
   const caja = el("div", { class: "mapa", role: "region", "aria-label": "Mapa de las ciudades de la tabla" });
   const iniciar = () => {
-    const vista = L.map(caja, { scrollWheelZoom: false, zoomSnap: 0.25, zoomControl: false });
+    const vista = L.map(caja, { scrollWheelZoom: false, zoomSnap: 0.1, zoomControl: false });
     L.control.zoom({ position: "bottomleft", zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(vista);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
@@ -67,7 +67,7 @@ function mapa(ciudades) {
           `${miles(c.poblacion)} habitantes`, el("br"), enlaceMaps(c, "Abrir en Google Maps")))
         .addTo(vista);
     }
-    const encajar = () => vista.fitBounds(ciudades.map((c) => [c.lat, c.lon]), { paddingTopLeft: [54, 60], paddingBottomRight: [30, 36] });
+    const encajar = () => vista.fitBounds(ciudades.map((c) => [c.lat, c.lon]), { paddingTopLeft: [62, 60], paddingBottomRight: [30, 36] });
     encajar();
     let ancho = caja.clientWidth;
     vista.on("resize", () => {
