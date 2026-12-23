@@ -4,7 +4,7 @@ Web: https://gempocrypto.github.io/importacion-coches-alemania/
 
 Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `secciones` es una sección independiente. `titulo` es su encabezado h2 y no sale si está vacío; `nombre` solo lo leen los lectores de pantalla; `tipo` indica cómo se dibuja:
 
-- `ciudades`: tabla y mapa a partir de la misma lista `ciudades`. `rotulo` dice a qué lado de la chincheta va el nombre (`right`, `left`, `top` o `bottom`). `ruta` es la ruta hasta `destino`: `paradas` son claves de `gasolineras`, `tramos_km` los km entre paradas y `trazado` la línea, en formato *encoded polyline*. `fecha_precios` es la fecha de los precios.
+- `ciudades`: tabla y mapa a partir de la misma lista `ciudades`. `rotulo` dice a qué lado de la chincheta va el nombre (`right`, `left`, `top` o `bottom`). `ruta` es la ruta hasta `destino`: `paradas` son claves de `gasolineras`, `tramos_km` los km entre paradas y `trazado` la línea, en formato *encoded polyline*. `paso` es un punto de la autopista A5 que solo se añade al enlace de Google Maps, para que no cruce Suiza. `fecha_precios` es la fecha de los precios.
 
 | Archivo | Qué es |
 |---|---|

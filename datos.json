@@ -199,6 +199,10 @@
               455,
               373
             ],
+            "paso": {
+              "lat": 48.78693,
+              "lon": 8.15338
+            },
             "paradas": [
               "pfastatt",
               "pont-de-lisere",
@@ -224,6 +228,10 @@
               455,
               373
             ],
+            "paso": {
+              "lat": 48.78693,
+              "lon": 8.15338
+            },
             "paradas": [
               "pfastatt",
               "pont-de-lisere",

@@ -82,15 +82,18 @@ function descifrar(trazado) {
   return puntos;
 }
 
+// "paso" obliga a Google Maps a seguir la ruta del mapa cuando, si no, cruzaría Suiza.
 function rutaGoogleMaps(ciudad, seccion) {
-  const parametros = new URLSearchParams({
-    api: "1",
-    origin: `${ciudad.aleman}, Deutschland`,
-    destination: `${seccion.destino.nombre}, España`,
-    waypoints: ciudad.ruta.paradas.map((id) => `${seccion.gasolineras[id].lat},${seccion.gasolineras[id].lon}`).join("|"),
-    travelmode: "driving",
-  });
-  return `https://www.google.com/maps/dir/?${parametros}`;
+  const { paso, paradas } = ciudad.ruta;
+  const puntos = [...(paso ? [paso] : []), ...paradas.map((id) => seccion.gasolineras[id])];
+  const lugares = [`${ciudad.aleman}, Deutschland`, ...puntos.map((p) => `${p.lat},${p.lon}`), `${seccion.destino.nombre}, España`];
+  // Con la vista automática, Google Maps no dibuja la línea de las rutas más largas: hay que darle el centro y el zoom.
+  // En escritorio, el centro se desplaza hacia el oeste para que el panel lateral no tape la ruta.
+  const escritorio = matchMedia("(min-width: 60rem)").matches;
+  const lat = (ciudad.lat + seccion.destino.lat) / 2;
+  const lon = (ciudad.lon + seccion.destino.lon) / 2 - (escritorio ? 5 : 0);
+  const vista = `@${lat.toFixed(4)},${lon.toFixed(4)},${escritorio ? 6 : 5}z`;
+  return `https://www.google.com/maps/dir/${lugares.map(encodeURIComponent).join("/")}/${vista}/data=!4m2!4m1!3e0`;
 }
 
 // El mapa enseña todas las ciudades o, con verRuta(ciudad), la ruta de una de ellas con sus gasolineras.
