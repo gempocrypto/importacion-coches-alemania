@@ -4,7 +4,7 @@ Web: https://gempocrypto.github.io/importacion-coches-alemania/
 
 Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `secciones` es una sección independiente. `titulo` es su encabezado h2 y no sale si está vacío; `nombre` solo lo leen los lectores de pantalla; `tipo` indica cómo se dibuja:
 
-- `ciudades`: tabla y mapa a partir de la misma lista `ciudades`. `rotulo` dice a qué lado de la chincheta va el nombre (`right`, `left`, `top` o `bottom`). `ruta` es la ruta hasta `destino`: `paradas` son claves de `gasolineras`, `tramos_km` los km entre paradas y `trazado` la línea, en formato *encoded polyline*. `paso` es un punto de la autopista A5 que solo se añade al enlace de Google Maps, para que no cruce Suiza. `fecha_precios` es la fecha de los precios.
+- `ciudades`: tabla y mapa a partir de la misma lista `ciudades`. `rotulo` dice a qué lado de la chincheta va el nombre (`right`, `left`, `top` o `bottom`). `ruta` es la ruta hasta `destino`: `paradas` son claves de `gasolineras`, `tramos_km` los km entre paradas y `trazado` la línea, en formato *encoded polyline*. `paso` es un punto de la autopista A5 que solo se añade al enlace de Google Maps, para que no cruce Suiza. `fecha_precios` es la fecha de los precios; una gasolinera puede llevar la suya.
 
 | Archivo | Qué es |
 |---|---|
@@ -22,5 +22,5 @@ Todo el contenido sale de [`datos.json`](datos.json). Cada elemento de `seccione
 ## Fuentes
 
 - Ciudades: distancias de centro a centro por la ruta más rápida, según [OSRM con datos de OpenStreetMap](https://project-osrm.org/), consultadas el 23 de diciembre de 2026. Población a 31 de diciembre de 2025, de la oficina estadística alemana, [recogida por Localpedia](https://localpedia.de/statistik/deutsche-grossstaedte).
-- Rutas: OSRM, consultadas el 23 de diciembre de 2026, con paradas cada 350 a 470 km. No pasan por Suiza.
-- Gasolineras: de entre las cercanas a la ruta que venden diésel y gasolina, sin contar las de autopista, se eligieron las más baratas a la distancia buscada. Precios del 23 de diciembre de 2026: en Francia, de los [datos abiertos del Gobierno](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/); en España, de las fichas de [Ballenoil](https://www.ballenoil.es/gasolineras/cataluna/). Las marcas francesas salen de [prix-carburant.eu](https://prix-carburant.eu/).
+- Rutas: OSRM, consultadas el 23 de diciembre de 2026, con paradas cada 320 a 485 km. No pasan por Suiza y van por autopista o autovía todo lo posible.
+- Gasolineras: de entre las cercanas a la ruta que venden diésel y gasolina, sin contar las de autopista, se eligieron las que menos obligan a salir de la autopista y, entre esas, las más baratas. Precios del 23 de diciembre de 2026: en Francia, de los [datos abiertos del Gobierno](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/); en España, de las fichas de [Ballenoil](https://www.ballenoil.es/gasolineras/cataluna/) y de [fuel-prices.eu](https://www.fuel-prices.eu/live/spain/jonquera-la/). Las marcas y los horarios se comprobaron en Google Maps el mismo día.

@@ -123,7 +123,7 @@ function mapa(seccion, alCambiar) {
   })
     .bindTooltip(g.poblacion, { permanent: true, direction: g.rotulo, offset: { left: [-16, 0], right: [16, 0], bottom: [0, 14] }[g.rotulo], className: "rotulo rotulo-parada" })
     .bindPopup(lineas(el("strong", {}, g.marca), g.direccion, `${g.codigo_postal} ${g.poblacion}, ${g.pais}`, `Diésel: ${euros(g.diesel)}`,
-      `Gasolina ${g.tipo_gasolina}: ${euros(g.gasolina)}`, `Precios del ${fecha(seccion.fecha_precios)}`,
+      `Gasolina ${g.tipo_gasolina}: ${euros(g.gasolina)}`, `Precios del ${fecha(g.fecha_precios ?? seccion.fecha_precios)}`,
       g.abierta_24_horas ? "Abierta 24 horas" : "Horario sin confirmar", `A ${miles(km)} km de ${anterior}`,
       el("a", { href: `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lon}`, target: "_blank", rel: "noopener" }, "Abrir en Google Maps")))
     .addTo(capa);
