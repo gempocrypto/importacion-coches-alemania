@@ -97,6 +97,7 @@ function rutaGoogleMaps(ciudad, seccion) {
 }
 
 // El mapa enseña todas las ciudades o, con verRuta(ciudad), la ruta de una de ellas con sus gasolineras.
+// Las paradas de la ruta van en grande y con su nombre; el resto de gasolineras, en pequeño.
 function mapa(seccion, alCambiar) {
   const { ciudades, gasolineras, destino } = seccion;
   const caja = el("div", { class: "mapa", role: "region", "aria-label": "Mapa de las ciudades de la tabla" });
@@ -116,17 +117,25 @@ function mapa(seccion, alCambiar) {
     .addTo(capa);
   const marcarCiudad = (c, lado) => marcar(c, c.nombre, lado, lineas(el("strong", {}, c.nombre), `${miles(c.km_zaragoza)} km desde Zaragoza`,
     `${miles(c.poblacion)} habitantes`, enlaceMaps(c, "Abrir en Google Maps")));
-  const marcarGasolinera = (g, km, anterior) => L.marker([g.lat, g.lon], {
-    icon: L.divIcon({ className: "parada", html: `<svg viewBox="0 0 24 24" aria-hidden="true">${SURTIDOR}</svg>`, iconSize: [32, 32], popupAnchor: [0, -14] }),
-    title: `${g.marca}, ${g.poblacion}`,
-    alt: `Gasolinera ${g.marca} de ${g.poblacion}`,
-  })
-    .bindTooltip(g.poblacion, { permanent: true, direction: g.rotulo, offset: { left: [-16, 0], right: [16, 0], bottom: [0, 14] }[g.rotulo], className: "rotulo rotulo-parada" })
-    .bindPopup(lineas(el("strong", {}, g.marca), g.direccion, `${g.codigo_postal} ${g.poblacion}, ${g.pais}`, `Diésel: ${euros(g.diesel)}`,
-      `Gasolina ${g.tipo_gasolina}: ${euros(g.gasolina)}`, `Precios del ${fecha(g.fecha_precios ?? seccion.fecha_precios)}`,
-      g.abierta_24_horas ? "Abierta 24 horas" : "Horario sin confirmar", `A ${miles(km)} km de ${anterior}`,
-      el("a", { href: `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lon}`, target: "_blank", rel: "noopener" }, "Abrir en Google Maps")))
-    .addTo(capa);
+  const marcarGasolinera = (g, esParada, situacion) => {
+    const marcador = L.marker([g.lat, g.lon], {
+      icon: L.divIcon({
+        className: esParada ? "parada" : "parada menor",
+        html: `<svg viewBox="0 0 24 24" aria-hidden="true">${SURTIDOR}</svg>`,
+        iconSize: esParada ? [32, 32] : [22, 22],
+        popupAnchor: [0, esParada ? -14 : -9],
+      }),
+      zIndexOffset: esParada ? 1000 : 0,
+      title: esParada ? `${g.marca}, ${g.poblacion}` : `${g.marca}, ${g.poblacion}. Diésel: ${euros(g.diesel)}. Gasolina: ${euros(g.gasolina)}`,
+      alt: `Gasolinera ${g.marca} de ${g.poblacion}`,
+    })
+      .bindPopup(lineas(el("strong", {}, g.marca), g.direccion, `${g.codigo_postal} ${g.poblacion}, ${g.pais}`, `Diésel: ${euros(g.diesel)}`,
+        `Gasolina ${g.tipo_gasolina}: ${euros(g.gasolina)}`, `Precios del ${fecha(g.fecha_precios ?? seccion.fecha_precios)}`,
+        g.abierta_24_horas ? "Abierta 24 horas" : "Horario sin confirmar", ...situacion,
+        el("a", { href: `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lon}`, target: "_blank", rel: "noopener" }, "Abrir en Google Maps")))
+      .addTo(capa);
+    if (esParada) marcador.bindTooltip(g.poblacion, { permanent: true, direction: g.rotulo, offset: { left: [-16, 0], right: [16, 0], bottom: [0, 14] }[g.rotulo], className: "rotulo rotulo-parada" });
+  };
 
   const cambiar = (dibujar) => {
     if (!vista) return;
@@ -143,16 +152,20 @@ function mapa(seccion, alCambiar) {
   });
   const verRuta = (ciudad) => cambiar(() => {
     const { ruta } = ciudad;
-    const paradas = ruta.paradas.map((id) => gasolineras[id]);
     const puntos = descifrar(ruta.trazado);
     caja.classList.add("con-ruta");
     alCambiar(ciudad);
     L.polyline(puntos, { className: "borde-ruta", interactive: false }).addTo(capa);
     L.polyline(puntos, { className: "linea-ruta", interactive: false }).addTo(capa);
     marcarCiudad(ciudad, "top");
-    paradas.forEach((g, i) => marcarGasolinera(g, ruta.tramos_km[i], i ? paradas[i - 1].poblacion : ciudad.nombre));
-    marcar(destino, destino.nombre, "top", lineas(el("strong", {}, destino.nombre), `Ruta de ${miles(ruta.km)} km desde ${ciudad.nombre}`,
-      `A ${miles(ruta.tramos_km.at(-1))} km de ${paradas.at(-1).poblacion}`));
+    let anterior = { nombre: ciudad.nombre, km: 0 };
+    const desdeAnterior = (km) => `A ${miles(km - anterior.km)} km de ${anterior.nombre}`;
+    ruta.gasolineras.forEach(({ id, km }, i) => {
+      const g = gasolineras[id];
+      marcarGasolinera(g, ruta.paradas.includes(id), [desdeAnterior(km), ...(i ? [`A ${miles(km)} km de ${ciudad.nombre}`] : [])]);
+      anterior = { nombre: g.poblacion, km };
+    });
+    marcar(destino, destino.nombre, "top", lineas(el("strong", {}, destino.nombre), `Ruta de ${miles(ruta.km)} km desde ${ciudad.nombre}`, desdeAnterior(ruta.km)));
     return () => vista.fitBounds(L.latLngBounds(puntos), { paddingTopLeft: [64, 66], paddingBottomRight: [80, 58] });
   });
 
